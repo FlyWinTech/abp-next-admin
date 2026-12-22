@@ -655,6 +655,7 @@ public partial class AllInOneModule
             },
             options =>
             {
+                options.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
                 options.SwaggerDoc("v1", new OpenApiInfo
                 {
                     Title = "Single APP API", Version = "v1",

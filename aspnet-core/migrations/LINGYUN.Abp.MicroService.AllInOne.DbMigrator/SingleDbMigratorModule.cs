@@ -8,9 +8,7 @@ using Elsa.Persistence.EFCore.Modules.Management;
 using Elsa.Persistence.EFCore.Modules.Runtime;
 using Elsa.Secrets.Persistence.EFCore;
 using Elsa.UserTasks.Persistence.EFCore;
-using LINGYUN.Abp.MicroService.AllInOne.EntityFrameworkCore.MySql;
 using LINGYUN.Abp.MicroService.AllInOne.EntityFrameworkCore.PostgreSql;
-using LINGYUN.Abp.MicroService.AllInOne.EntityFrameworkCore.SqlServer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Volo.Abp.Autofac;
@@ -20,9 +18,7 @@ namespace LINGYUN.Abp.MicroService.AllInOne.DbMigrator;
 
 [DependsOn(
     typeof(AbpAutofacModule),
-    typeof(SingleMigrationsEntityFrameworkCorePostgreSqlModule),
-    typeof(SingleMigrationsEntityFrameworkCoreSqlServerModule),
-    typeof(SingleMigrationsEntityFrameworkCoreMySqlModule)
+    typeof(SingleMigrationsEntityFrameworkCorePostgreSqlModule)
     )]
 public partial class SingleDbMigratorModule : AbpModule
 {
