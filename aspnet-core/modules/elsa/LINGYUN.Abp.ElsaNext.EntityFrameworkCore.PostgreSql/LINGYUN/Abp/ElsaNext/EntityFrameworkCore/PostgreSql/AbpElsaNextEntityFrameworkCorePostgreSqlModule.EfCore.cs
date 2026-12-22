@@ -1,4 +1,4 @@
-using Elsa.Agents.Persistence.EFCore;
+﻿using Elsa.Agents.Persistence.EFCore;
 using Elsa.AI.Persistence.EFCore;
 using Elsa.AI.Persistence.EFCore.Features;
 using Elsa.AI.Persistence.EFCore.PostgreSql.Extensions;
@@ -25,7 +25,7 @@ namespace LINGYUN.Abp.ElsaNext.EntityFrameworkCore.PostgreSql;
 
 public partial class AbpElsaNextEntityFrameworkCorePostgreSqlModule
 {
-    private const string DefaultConnectionString = "Host=127.0.0.1;Database=elsa;Username=postgres;Password=123456;";
+    private const string DefaultConnectionString = "Host=127.0.0.1;Database=elsa;Username=postgres;Password=123qwe;";
     private void PreConfigureWorkflowManagement(ServiceConfigurationContext context)
     {
         if (context.IsElsaFeatureEnabled("WorkflowManagement:EfCore:PostgreSql"))

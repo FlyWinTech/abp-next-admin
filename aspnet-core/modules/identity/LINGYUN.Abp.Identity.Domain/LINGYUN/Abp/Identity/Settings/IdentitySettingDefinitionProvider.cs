@@ -140,7 +140,7 @@ public class IdentitySettingDefinitionProvider : SettingDefinitionProvider
             .WithValueType(ValueType.Boolean),
             new SettingDefinition(
                 name: IdentitySettingNames.Security.AdminRoleTwoFactorForceEnabled,
-                defaultValue: true.ToString(),
+                defaultValue: false.ToString(),
                 displayName: L("DisplayName:Abp.Identity.AdminRoleTwoFactorForceEnabled"),
                 description: L("Description:Abp.Identity.AdminRoleTwoFactorForceEnabled"),
                 isVisibleToClients: false)

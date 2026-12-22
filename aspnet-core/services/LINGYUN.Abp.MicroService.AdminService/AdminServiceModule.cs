@@ -1,5 +1,4 @@
-﻿using LINGYUN.Abp.Aliyun.SettingManagement;
-using LINGYUN.Abp.AspNetCore.Authentication;
+﻿using LINGYUN.Abp.AspNetCore.Authentication;
 using LINGYUN.Abp.AspNetCore.HttpOverrides;
 using LINGYUN.Abp.AspNetCore.Mvc.Wrapper;
 using LINGYUN.Abp.AspNetCore.Session;
@@ -41,7 +40,6 @@ using LINGYUN.Abp.SettingManagement;
 using LINGYUN.Abp.Sms.Platform;
 using LINGYUN.Abp.Telemetry.OpenTelemetry;
 using LINGYUN.Abp.Telemetry.SkyWalking;
-using LINGYUN.Abp.Tencent.SettingManagement;
 using LINGYUN.Abp.TextTemplating;
 using LINGYUN.Abp.TextTemplating.EntityFrameworkCore;
 using LINGYUN.Abp.TextTemplating.Scriban;
@@ -81,8 +79,6 @@ namespace LINGYUN.Abp.MicroService.AdminService;
     typeof(AbpAspNetCoreMvcUiMultiTenancyModule),
 
     // 设置管理
-    typeof(AbpAliyunSettingManagementModule),
-    typeof(AbpTencentCloudSettingManagementModule),
     // typeof(AbpWeChatSettingManagementModule),
     typeof(AbpWxPusherSettingManagementModule),
     typeof(AbpBlobManagementSettingManagementModule),

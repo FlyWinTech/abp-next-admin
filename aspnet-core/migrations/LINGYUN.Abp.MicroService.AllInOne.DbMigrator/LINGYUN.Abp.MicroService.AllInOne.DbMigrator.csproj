@@ -30,8 +30,6 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\LINGYUN.Abp.MicroService.AllInOne.EntityFrameworkCore.PostgreSql\LINGYUN.Abp.MicroService.AllInOne.EntityFrameworkCore.PostgreSql.csproj" />
-		<ProjectReference Include="..\LINGYUN.Abp.MicroService.AllInOne.EntityFrameworkCore.MySql\LINGYUN.Abp.MicroService.AllInOne.EntityFrameworkCore.MySql.csproj" />
-		<ProjectReference Include="..\LINGYUN.Abp.MicroService.AllInOne.EntityFrameworkCore.SqlServer\LINGYUN.Abp.MicroService.AllInOne.EntityFrameworkCore.SqlServer.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

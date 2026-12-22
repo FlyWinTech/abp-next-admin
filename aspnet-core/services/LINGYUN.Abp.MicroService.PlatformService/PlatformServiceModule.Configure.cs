@@ -8,7 +8,6 @@ using LINGYUN.Abp.OperationRateLimiting;
 using LINGYUN.Abp.OperationRateLimitingManagement;
 using LINGYUN.Abp.Serilog.Enrichers.Application;
 using LINGYUN.Abp.Serilog.Enrichers.UniqueId;
-using LINGYUN.Abp.Sms.Aliyun;
 using LINGYUN.Abp.Wrapper;
 using LINGYUN.Platform;
 using Medallion.Threading;
@@ -474,6 +473,6 @@ public partial class PlatformServiceModule
 
         // 用于消息中心短信集中发送
         services.Replace(ServiceDescriptor.Transient<ISmsSender, PlatformSmsSender>());
-        services.AddKeyedSingleton<ISmsSender, AliyunSmsSender>("DefaultSmsSender");
+        //services.AddKeyedSingleton<ISmsSender, AliyunSmsSender>("DefaultSmsSender");
     }
 }

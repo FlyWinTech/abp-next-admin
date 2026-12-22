@@ -22,7 +22,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\..\framework\efcore\LINGYUN.Abp.EntityFrameworkCore.MySQL.Microting\LINGYUN.Abp.EntityFrameworkCore.MySQL.Microting.csproj" />
 		<ProjectReference Include="..\LINGYUN.Abp.ElsaNext.EntityFrameworkCore\LINGYUN.Abp.ElsaNext.EntityFrameworkCore.csproj" />
 	</ItemGroup>
 

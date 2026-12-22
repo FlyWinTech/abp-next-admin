@@ -150,7 +150,7 @@ PostgreSQL:
 ```json
 {
   "ConnectionStrings": {
-    "Default": "Host=127.0.0.1;Database=Platform-V70;Username=postgres;Password=123456;"
+    "Default": "Host=127.0.0.1;Database=Platform-V70;Username=postgres;Password=123qwe;"
   }
 }
 ```

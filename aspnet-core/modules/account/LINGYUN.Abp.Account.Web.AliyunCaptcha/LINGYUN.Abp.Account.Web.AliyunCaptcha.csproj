@@ -33,7 +33,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\..\framework\cloud-aliyun\LINGYUN.Abp.Aliyun.Captcha\LINGYUN.Abp.Aliyun.Captcha.csproj" />
 		<ProjectReference Include="..\LINGYUN.Abp.Account.Web\LINGYUN.Abp.Account.Web.csproj" />
 	</ItemGroup>
 

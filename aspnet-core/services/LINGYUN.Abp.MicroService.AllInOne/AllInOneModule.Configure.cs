@@ -757,8 +757,8 @@ public partial class AllInOneModule
             options.Resources.Get<AbpSettingManagementResource>()
                 .AddBaseTypes(
                 typeof(IdentityResource),
-                typeof(AliyunResource),
-                typeof(TencentCloudResource),
+                //typeof(AliyunResource),
+                //typeof(TencentCloudResource),
                 typeof(WeChatResource),
                 typeof(PlatformResource),
                 typeof(AbpOpenIddictResource));
@@ -862,7 +862,7 @@ public partial class AllInOneModule
         // 用于消息中心短信集中发送
         services.Replace(
             ServiceDescriptor.Transient<Volo.Abp.Sms.ISmsSender, PlatformSmsSender>());
-        services.AddKeyedSingleton<ISmsSender, AliyunSmsSender>("DefaultSmsSender");
+        //services.AddKeyedSingleton<ISmsSender, AliyunSmsSender>("DefaultSmsSender");
     }
 
     private void ConfigureUrls(IConfiguration configuration)

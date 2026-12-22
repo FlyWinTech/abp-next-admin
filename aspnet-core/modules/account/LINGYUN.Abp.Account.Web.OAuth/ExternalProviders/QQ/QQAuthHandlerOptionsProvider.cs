@@ -1,5 +1,5 @@
 ﻿using AspNet.Security.OAuth.QQ;
-using LINGYUN.Abp.Tencent.QQ.Settings;
+//using LINGYUN.Abp.Tencent.QQ.Settings;
 using System;
 using System.Threading.Tasks;
 using Volo.Abp.Settings;
@@ -14,17 +14,17 @@ public class QQAuthHandlerOptionsProvider : OAuthHandlerOptionsProvider<QQAuthen
 
     public async override Task SetOptionsAsync(QQAuthenticationOptions options)
     {
-        var clientId = await SettingProvider.GetOrNullAsync(TencentQQSettingNames.QQConnect.AppId);
-        var clientSecret = await SettingProvider.GetOrNullAsync(TencentQQSettingNames.QQConnect.AppKey);
+        ////var clientId = await SettingProvider.GetOrNullAsync(TencentQQSettingNames.QQConnect.AppId);
+        ////var clientSecret = await SettingProvider.GetOrNullAsync(TencentQQSettingNames.QQConnect.AppKey);
 
-        if (!clientId.IsNullOrWhiteSpace())
-        {
-            options.ClientId = clientId;
-        }
-        if (!clientSecret.IsNullOrWhiteSpace())
-        {
-            options.ClientSecret = clientSecret;
-        }
-        await base.SetOptionsAsync(options);
+        //if (!clientId.IsNullOrWhiteSpace())
+        //{
+        //    options.ClientId = clientId;
+        //}
+        //if (!clientSecret.IsNullOrWhiteSpace())
+        //{
+        //    options.ClientSecret = clientSecret;
+        //}
+        //await base.SetOptionsAsync(options);
     }
 }

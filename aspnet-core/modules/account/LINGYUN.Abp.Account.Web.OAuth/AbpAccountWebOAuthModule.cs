@@ -11,7 +11,6 @@ using LINGYUN.Abp.Account.Web.OAuth.ExternalProviders.QQ;
 using LINGYUN.Abp.Account.Web.OAuth.ExternalProviders.WeChat;
 using LINGYUN.Abp.Account.Web.OAuth.ExternalProviders.WeCom;
 using LINGYUN.Abp.Account.Web.OAuth.Microsoft.Extensions.DependencyInjection;
-using LINGYUN.Abp.Tencent.QQ;
 using LINGYUN.Abp.WeChat.Official;
 using LINGYUN.Abp.WeChat.Work;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,7 +24,6 @@ namespace LINGYUN.Abp.Account.Web.OAuth;
 
 [DependsOn(typeof(AbpAccountWebModule))]
 [DependsOn(typeof(AbpAccountOAuthModule))]
-[DependsOn(typeof(AbpTencentQQModule))]
 [DependsOn(typeof(AbpWeChatOfficialModule))]
 [DependsOn(typeof(AbpWeChatWorkModule))]
 public class AbpAccountWebOAuthModule : AbpModule

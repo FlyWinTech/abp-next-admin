@@ -6,12 +6,10 @@ using LINGYUN.Abp.AuditLogging.Elasticsearch;
 using LINGYUN.Abp.AuditLogging.IP.Location;
 using LINGYUN.Abp.Authorization.OrganizationUnits;
 using LINGYUN.Abp.BlobManagement;
-using LINGYUN.Abp.BlobManagement.Aliyun;
 using LINGYUN.Abp.BlobManagement.FileSystem;
 using LINGYUN.Abp.BlobManagement.MimeCheck;
 using LINGYUN.Abp.BlobManagement.Minio;
 using LINGYUN.Abp.BlobManagement.SettingManagement;
-using LINGYUN.Abp.BlobManagement.Tencent;
 using LINGYUN.Abp.BlobStoring.BlobManagement;
 using LINGYUN.Abp.Data.DbMigrator;
 using LINGYUN.Abp.Dynamic.Definitions;
@@ -28,7 +26,6 @@ using LINGYUN.Abp.OperationRateLimiting.Redis;
 using LINGYUN.Abp.Saas.EntityFrameworkCore;
 using LINGYUN.Abp.Serilog.Enrichers.Application;
 using LINGYUN.Abp.Serilog.Enrichers.UniqueId;
-using LINGYUN.Abp.Sms.Aliyun;
 using LINGYUN.Abp.Telemetry.OpenTelemetry;
 using LINGYUN.Abp.Telemetry.SkyWalking;
 using LINGYUN.Abp.UI.Navigation.VueVbenAdmin5;
@@ -72,8 +69,6 @@ namespace LINGYUN.Abp.MicroService.PlatformService;
     typeof(AbpIP2RegionModule),
     typeof(AbpAspNetCoreMultiTenancyModule),
     typeof(AbpUINavigationVueVbenAdmin5Module),
-    typeof(AbpBlobManagementAliyunModule),    // 阿里云存储提供者模块
-    typeof(AbpBlobManagementTencentModule),   // 腾讯云存储提供者模块
     typeof(AbpBlobManagementMinioModule),     // Minio存储提供者模块
     typeof(AbpBlobManagementFileSystemModule),// 本地文件系统提供者模块
     typeof(AbpBlobManagementMimeCheckModule),
@@ -110,7 +105,6 @@ namespace LINGYUN.Abp.MicroService.PlatformService;
     typeof(AbpTelemetrySkyWalkingModule),
     typeof(AbpHttpClientModule),
     typeof(AbpMailKitModule),
-    typeof(AbpAliyunSmsModule),
     typeof(AbpAspNetCoreSessionModule),
     typeof(AbpAspNetCoreMvcWrapperModule),
     typeof(AbpAspNetCoreAuthenticationModule),

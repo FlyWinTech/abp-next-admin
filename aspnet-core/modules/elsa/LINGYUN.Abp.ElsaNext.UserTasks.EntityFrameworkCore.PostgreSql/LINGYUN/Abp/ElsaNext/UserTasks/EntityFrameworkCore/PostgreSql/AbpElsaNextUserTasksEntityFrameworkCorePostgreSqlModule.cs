@@ -11,7 +11,7 @@ namespace LINGYUN.Abp.ElsaNext.UserTasks.EntityFrameworkCore.PostgreSql;
 [DependsOn(typeof(AbpElsaNextUserTasksEntityFrameworkCoreModule))]
 public class AbpElsaNextUserTasksEntityFrameworkCorePostgreSqlModule : AbpModule
 {
-    private const string DefaultConnectionString = "Host=127.0.0.1;Database=elsa;Username=postgres;Password=123456;";
+    private const string DefaultConnectionString = "Host=127.0.0.1;Database=elsa;Username=postgres;Password=123qwe;";
     public override void PreConfigureServices(ServiceConfigurationContext context)
     {
         if (context.IsElsaFeatureEnabled("UserTasks:EfCore:PostgreSql"))

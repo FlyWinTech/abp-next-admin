@@ -1,42 +1,39 @@
 {
+  "profiles": {
+    "Single.PostgreSql.Dev": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "APPLICATION_DATABASE_PROVIDER": "PostgreSql"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "http://127.0.0.1:30000"
+    },
+    "Single.MySql.Dev": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "APPLICATION_DATABASE_PROVIDER": "MySql"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "http://0.0.0.0:30000"
+    },
+    "Single.SqlServer.Dev": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "APPLICATION_DATABASE_PROVIDER": "SqlServer"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "http://0.0.0.0:30000"
+    }
+  },
   "iisSettings": {
     "windowsAuthentication": false,
     "anonymousAuthentication": true,
     "iisExpress": {
       "applicationUrl": "http://localhost:19139",
       "sslPort": 0
-    }
-  },
-  "profiles": {
-    "Single.PostgreSql.Dev": {
-      "commandName": "Project",
-      "dotnetRunMessages": true,
-      "launchBrowser": false,
-      "applicationUrl": "http://0.0.0.0:30000",
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development",
-        "APPLICATION_DATABASE_PROVIDER": "PostgreSql"
-      }
-    },
-    "Single.MySql.Dev": {
-      "commandName": "Project",
-      "dotnetRunMessages": true,
-      "launchBrowser": false,
-      "applicationUrl": "http://0.0.0.0:30000",
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development",
-        "APPLICATION_DATABASE_PROVIDER": "MySql"
-      }
-    },
-    "Single.SqlServer.Dev": {
-      "commandName": "Project",
-      "dotnetRunMessages": true,
-      "launchBrowser": false,
-      "applicationUrl": "http://0.0.0.0:30000",
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development",
-        "APPLICATION_DATABASE_PROVIDER": "SqlServer"
-      }
     }
   }
 }

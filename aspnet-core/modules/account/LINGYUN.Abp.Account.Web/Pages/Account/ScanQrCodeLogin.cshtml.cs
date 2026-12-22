@@ -1,4 +1,4 @@
-using LINGYUN.Abp.Account.Dto;
+﻿using LINGYUN.Abp.Account.Dto;
 using LINGYUN.Abp.Account.Web.ExternalProviders;
 using LINGYUN.Abp.Account.Web.Models;
 using LINGYUN.Abp.Identity;
@@ -60,7 +60,7 @@ namespace LINGYUN.Abp.Account.Web.Pages.Account
         protected IdentityDynamicClaimsPrincipalContributorCache IdentityDynamicClaimsPrincipalContributorCache => LazyServiceProvider.LazyGetRequiredService<IdentityDynamicClaimsPrincipalContributorCache>();
         public IIdentityLinkUserAppService IdentityLinkUserAppService => LazyServiceProvider.LazyGetRequiredService<IIdentityLinkUserAppService>();
         protected ICurrentPrincipalAccessor CurrentPrincipalAccessor => LazyServiceProvider.LazyGetRequiredService<ICurrentPrincipalAccessor>();
-        protected IExternalProviderService ExternalProviderService => LazyServiceProvider.LazyGetRequiredService<IExternalProviderService>();
+        //protected IExternalProviderService ExternalProviderService => LazyServiceProvider.LazyGetRequiredService<IExternalProviderService>();
         protected IAuthenticationSchemeProvider SchemeProvider => LazyServiceProvider.LazyGetRequiredService<IAuthenticationSchemeProvider>();
         protected AbpAccountOptions AccountOptions => LazyServiceProvider.LazyGetRequiredService<IOptions<AbpAccountOptions>>().Value;
         protected IQrCodeLoginProvider QrCodeLoginProvider => LazyServiceProvider.LazyGetRequiredService<IQrCodeLoginProvider>();
@@ -178,23 +178,23 @@ namespace LINGYUN.Abp.Account.Web.Pages.Account
         protected async virtual Task<List<ExternalLoginProviderModel>> GetExternalProviders()
         {
             var schemes = await SchemeProvider.GetAllSchemesAsync();
-            var externalProviders = await ExternalProviderService.GetAllAsync();
+            //var externalProviders = await ExternalProviderService.GetAllAsync();
 
             var externalProviderModels = new List<ExternalLoginProviderModel>();
-            foreach (var scheme in schemes)
-            {
-                if (TryGetExternalLoginProvider(scheme, externalProviders, out var externalLoginProvider) ||
-                    scheme.Name.Equals(AccountOptions.WindowsAuthenticationSchemeName, StringComparison.OrdinalIgnoreCase))
-                {
-                    externalProviderModels.Add(new ExternalLoginProviderModel
-                    {
-                        Name = externalLoginProvider!.Name,
-                        AuthenticationScheme = scheme.Name,
-                        DisplayName = externalLoginProvider.DisplayName,
-                        ComponentType = externalLoginProvider.ComponentType,
-                    });
-                }
-            }
+            //foreach (var scheme in schemes)
+            //{
+            //    if (TryGetExternalLoginProvider(scheme, externalProviders, out var externalLoginProvider) ||
+            //        scheme.Name.Equals(AccountOptions.WindowsAuthenticationSchemeName, StringComparison.OrdinalIgnoreCase))
+            //    {
+            //        externalProviderModels.Add(new ExternalLoginProviderModel
+            //        {
+            //            Name = externalLoginProvider!.Name,
+            //            AuthenticationScheme = scheme.Name,
+            //            DisplayName = externalLoginProvider.DisplayName,
+            //            ComponentType = externalLoginProvider.ComponentType,
+            //        });
+            //    }
+            //}
 
             return externalProviderModels;
         }

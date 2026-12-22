@@ -37,14 +37,8 @@
     typeof(AbpAccountHttpApiModule),
     // 账户模块 OpenIddict集成
     typeof(AbpAccountWebOpenIddictModule),
-    // 账户模块 OAuth集成
-    typeof(AbpAccountWebOAuthModule),
     // 使用 LazyCaptcha 验证码组件
     typeof(AbpAccountWebLazyCaptchaModule),
-    // 使用 腾讯云验证码组件, 需配置好腾讯云相关参数
-    typeof(AbpAccountWebTencentCaptchaModule),
-    // 使用 阿里云验证码组件, 需配置好阿里云相关参数
-    typeof(AbpAccountWebAliyunCaptchaModule),
 
     // Gdpr 身份认证提供者模块
     typeof(AbpGdprDomainIdentityModule),
@@ -135,14 +129,11 @@
     // OpenIddict扩展模块 模拟用户
     typeof(AbpOpenIddictImpersonationModule),
 
-    // 对象存储模块 阿里云
-    typeof(AbpBlobManagementAliyunModule),
+
     // 对象存储模块 文件系统
     typeof(AbpBlobManagementFileSystemModule),
     // 对象存储模块 Minio
     typeof(AbpBlobManagementMinioModule),
-    // 对象存储模块 腾讯云
-    typeof(AbpBlobManagementTencentModule),
     // 对象存储模块 MimeCheck扩展
     typeof(AbpBlobManagementMimeCheckModule),
     // 对象存储模块 应用服务
@@ -258,11 +249,6 @@
     // 权限管理模块 Mvc视图
     typeof(AbpPermissionManagementWebModule),
 
-    // 短信模块 阿里云集成
-    typeof(AbpAliyunSmsModule),
-    // 阿里云模块 设置管理
-    typeof(AbpAliyunSettingManagementModule),
-
     // 认证模块 JWT认证
     typeof(AbpAspNetCoreAuthenticationJwtBearerModule),
     // 授权模块 组织机构集成
@@ -341,11 +327,6 @@
     typeof(AbpNotificationsCalendarModule),
     // 多租户模块 版本
     typeof(AbpMultiTenancyEditionsModule),
-
-    // 腾讯QQ模块
-    typeof(AbpTencentQQModule),
-    // 腾讯云模块 设置管理
-    typeof(AbpTencentCloudSettingManagementModule),
 
     // 微信模块 微信小程序
     typeof(AbpWeChatMiniProgramModule),
@@ -454,10 +435,6 @@
     // 单体应用系统状态接口
     typeof(AbpSystemInfoHttpApiModule),
 
-    // MySql
-     typeof(SingleMigrationsEntityFrameworkCoreMySqlModule),
-    // SqlServer
-    typeof(SingleMigrationsEntityFrameworkCoreSqlServerModule),
     // PostgreSql
     typeof(SingleMigrationsEntityFrameworkCorePostgreSqlModule),
 
