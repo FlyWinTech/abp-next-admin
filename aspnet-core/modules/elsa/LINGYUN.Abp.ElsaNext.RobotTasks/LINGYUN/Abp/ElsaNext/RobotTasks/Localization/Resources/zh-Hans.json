@@ -10,6 +10,11 @@
     "That headers will be sent with the RobotTask.": "将随 RobotTask 一起发送的请求头。",
     "Robot Action Type": "机器人动作类型",
     "NavigationPointType": "导航点位类型",
-    "Set NavigationPoint.": "设置导航点位。"
+    "Set NavigationPoint.": "设置导航点位。",
+    "Navigation": "导航",
+    "StartPoint": "起点",
+    "Start Point": "起点",
+    "EndPoint": "终点"
+
   }
 }
