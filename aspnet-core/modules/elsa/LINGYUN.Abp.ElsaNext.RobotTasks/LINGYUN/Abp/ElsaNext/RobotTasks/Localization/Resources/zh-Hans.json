@@ -1,0 +1,15 @@
+﻿{
+  "culture": "zh-Hans",
+  "texts": {
+    "RobotTasks": "机器人任务",
+    "Publish RobotTask": "发布机器人任务",
+    "Send RobotTasks to subscriptions.": "向订阅方发布RobotTask。",
+    "Data to send.": "要发送的数据。",
+    "If true, It sends the exact same data as the parameter to clients.": "如果为True，它会向客户端发送与参数完全相同的数据。",
+    "If true, RobotTask will only contain given headers. If false given headers will be added to predefined headers in subscription.": "如果为True，RobotTask 将仅包含指定的标头。如果为False，则在订阅中预定义的标头将添加给定的标头。",
+    "That headers will be sent with the RobotTask.": "将随 RobotTask 一起发送的请求头。",
+    "Robot Action Type": "机器人动作类型",
+    "NavigationPointType": "导航点位类型",
+    "Set NavigationPoint.": "设置导航点位。"
+  }
+}

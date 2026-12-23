@@ -28,10 +28,8 @@
     <Project Path="modules/task-management/LINGYUN.Abp.BackgroundTasks.Notifications/LINGYUN.Abp.BackgroundTasks.Notifications.csproj" />
     <Project Path="modules/task-management/LINGYUN.Abp.BackgroundTasks.Quartz/LINGYUN.Abp.BackgroundTasks.Quartz.csproj" />
     <Project Path="modules/task-management/LINGYUN.Abp.BackgroundTasks/LINGYUN.Abp.BackgroundTasks.csproj" />
-    <Project Path="modules/task-management/LINGYUN.Abp.Quartz.MySqlInstaller/LINGYUN.Abp.Quartz.MySqlInstaller.csproj" />
     <Project Path="modules/task-management/LINGYUN.Abp.Quartz.PostgresSqlInstaller/LINGYUN.Abp.Quartz.PostgresSqlInstaller.csproj" />
     <Project Path="modules/task-management/LINGYUN.Abp.Quartz.SqlInstaller/LINGYUN.Abp.Quartz.SqlInstaller.csproj" />
-    <Project Path="modules/task-management/LINGYUN.Abp.Quartz.SqlServerInstaller/LINGYUN.Abp.Quartz.SqlServerInstaller.csproj" />
   </Folder>
   <Folder Name="/framework/calendars/">
     <Project Path="framework/calendars/LINGYUN.Abp.Calendar/LINGYUN.Abp.Calendar.csproj" />
@@ -466,10 +464,7 @@
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.Studio.Diagnostics.StructuredLogs.Blazor/LINGYUN.Abp.ElsaNext.Studio.Diagnostics.StructuredLogs.Blazor.csproj" />
   </Folder>
   <Folder Name="/modules/workflow/elsa3/efcore/">
-    <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.EntityFrameworkCore.MySQL/LINGYUN.Abp.ElsaNext.EntityFrameworkCore.MySQL.csproj" />
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.EntityFrameworkCore.PostgreSql/LINGYUN.Abp.ElsaNext.EntityFrameworkCore.PostgreSql.csproj" />
-    <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.EntityFrameworkCore.Sqlite/LINGYUN.Abp.ElsaNext.EntityFrameworkCore.Sqlite.csproj" />
-    <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.EntityFrameworkCore.SqlServer/LINGYUN.Abp.ElsaNext.EntityFrameworkCore.SqlServer.csproj" />
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.EntityFrameworkCore/LINGYUN.Abp.ElsaNext.EntityFrameworkCore.csproj" />
   </Folder>
   <Folder Name="/modules/workflow/elsa3/email/">
@@ -486,6 +481,12 @@
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.Notifications/LINGYUN.Abp.ElsaNext.Notifications.csproj" />
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.Studio.Notifications.Blazor/LINGYUN.Abp.ElsaNext.Studio.Notifications.Blazor.csproj" />
   </Folder>
+  <Folder Name="/modules/workflow/elsa3/robot-tasks/">
+    <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.RobotTasks.EntityFrameworkCore.PostgreSql/LINGYUN.Abp.ElsaNext.RobotTasks.EntityFrameworkCore.PostgreSql.csproj" />
+    <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.RobotTasks.EntityFrameworkCore/LINGYUN.Abp.ElsaNext.RobotTasks.EntityFrameworkCore.csproj" />
+    <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.RobotTasks/LINGYUN.Abp.ElsaNext.RobotTasks.csproj" />
+    <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.Studio.RobotTasks.Blazor/LINGYUN.Abp.ElsaNext.Studio.RobotTasks.Blazor.csproj" />
+  </Folder>
   <Folder Name="/modules/workflow/elsa3/saas/">
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.Studio.Saas.Blazor/LINGYUN.Abp.ElsaNext.Studio.Saas.Blazor.csproj" />
   </Folder>
@@ -495,10 +496,7 @@
   </Folder>
   <Folder Name="/modules/workflow/elsa3/user-tasks/">
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.Studio.UserTasks.Blazor/LINGYUN.Abp.ElsaNext.Studio.UserTasks.Blazor.csproj" />
-    <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.UserTasks.EntityFrameworkCore.MySQL/LINGYUN.Abp.ElsaNext.UserTasks.EntityFrameworkCore.MySQL.csproj" />
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.UserTasks.EntityFrameworkCore.PostgreSql/LINGYUN.Abp.ElsaNext.UserTasks.EntityFrameworkCore.PostgreSql.csproj" />
-    <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.UserTasks.EntityFrameworkCore.Sqlite/LINGYUN.Abp.ElsaNext.UserTasks.EntityFrameworkCore.Sqlite.csproj" />
-    <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.UserTasks.EntityFrameworkCore.SqlServer/LINGYUN.Abp.ElsaNext.UserTasks.EntityFrameworkCore.SqlServer.csproj" />
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.UserTasks.EntityFrameworkCore/LINGYUN.Abp.ElsaNext.UserTasks.EntityFrameworkCore.csproj" />
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.UserTasks/LINGYUN.Abp.ElsaNext.UserTasks.csproj" />
   </Folder>

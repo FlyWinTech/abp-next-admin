@@ -1,4 +1,7 @@
-﻿namespace LINGYUN.Abp.MicroService.AllInOne;
+﻿using LINGYUN.Abp.ElsaNext.RobotTasks;
+using LINGYUN.Abp.ElsaNext.Studio.RobotTasks.Blazor;
+
+namespace LINGYUN.Abp.MicroService.AllInOne;
 
 [DependsOn(
     // CAP事件总线模块
@@ -394,6 +397,7 @@
     typeof(AbpElsaNextStudioSaasBlazorModule),
     typeof(AbpElsaNextStudioUserTasksBlazorModule),
     typeof(AbpElsaNextStudioWebhooksBlazorModule),
+    typeof(AbpElsaNextStudioRobotTasksBlazorModule),
     // Elsa 3 UserTasks
     typeof(AbpElsaNextUserTasksModule),
     typeof(AbpElsaNextUserTasksEntityFrameworkCoreModule),
@@ -409,6 +413,7 @@
     typeof(AbpElsaNextLabelsModule),
     typeof(AbpElsaNextNotificationsModule),
     typeof(AbpElsaNextWebhooksModule),
+    typeof(AbpElsaNextRobotTasksModule),
 
     // 数据导出模块 MiniSoftware集成
     typeof(AbpExporterMiniSoftwareModule),

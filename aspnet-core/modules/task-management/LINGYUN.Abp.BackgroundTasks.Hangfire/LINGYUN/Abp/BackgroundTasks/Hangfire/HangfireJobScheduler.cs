@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Threading;
 using System.Threading.Tasks;
 using Volo.Abp.DependencyInjection;
 
@@ -34,8 +35,8 @@ public class HangfireJobScheduler : IJobScheduler, ISingletonDependency
     public Task<bool> ExistsAsync(JobInfo job)
     {
         var monitor = JobStorage.GetMonitoringApi();
-
-        monitor.JobDetails(job.);
+        monitor.JobDetails(job.Id);
+        return  Task.FromResult(true);
     }
 
     public Task PauseAsync(JobInfo job)
@@ -45,77 +46,93 @@ public class HangfireJobScheduler : IJobScheduler, ISingletonDependency
 
     public virtual Task<bool> QueueAsync(JobInfo job)
     {
-        var jobType = Options.JobProviders.GetOrDefault(job.Type) ?? Type.GetType(job.Type, false);
-        if (jobType == null)
-        {
-            Logger.LogWarning($"The task: {job.Group} - {job.Name}: {job.Type} is not registered and cannot create an instance of the performer type.");
-            return Task.FromResult(false);
-        }
-        var jobData = job.Args;
-        jobData[nameof(JobInfo.Id)] = job.Id;
-        jobData[nameof(JobInfo.Group)] = job.Group;
-        jobData[nameof(JobInfo.Name)] = job.Name;
+        //var jobType = Options.JobProviders.GetOrDefault(job.Type) ?? Type.GetType(job.Type, false);
+        //if (jobType == null)
+        //{
+        //    Logger.LogWarning($"The task: {job.Group} - {job.Name}: {job.Type} is not registered and cannot create an instance of the performer type.");
+        //    return Task.FromResult(false);
+        //}
+        //var jobData = job.Args;
+        //jobData[nameof(JobInfo.Id)] = job.Id;
+        //jobData[nameof(JobInfo.Group)] = job.Group;
+        //jobData[nameof(JobInfo.Name)] = job.Name;
 
-        switch (job.JobType)
-        {
-            case JobType.Once:
-                var jobId = BackgroundJob.Schedule<HangfireJobSimpleAdapter>(
-                    adapter => adapter.ExecuteAsync(jobType, jobData.ToImmutableDictionary()),
-                    TimeSpan.FromSeconds(job.Interval));
-                job.Args["hangfire"] = jobId;
-                break;
-            case JobType.Persistent:
-                var minuteInterval = job.Interval / 60;
-                if (minuteInterval < 1)
-                {
-                    minuteInterval = 1;
-                }
-                RecurringJob.AddOrUpdate<HangfireJobSimpleAdapter>(
-                    adapter => adapter.ExecuteAsync(jobType, jobData.ToImmutableDictionary()),
-                    Cron.MinuteInterval(minuteInterval));
-                break;
-            case JobType.Period:
-                RecurringJob.AddOrUpdate<HangfireJobSimpleAdapter>(
-                    adapter => adapter.ExecuteAsync(jobType, jobData.ToImmutableDictionary()),
-                    job.Cron,
-                    queue: job.Group);
-                break;
-        }
+        //switch (job.JobType)
+        //{
+        //    case JobType.Once:
+        //        var jobId = BackgroundJob.Schedule<HangfireJobSimpleAdapter>(
+        //            adapter => adapter.ExecuteAsync(jobType, jobData.ToImmutableDictionary()),
+        //            TimeSpan.FromSeconds(job.Interval));
+        //        job.Args["hangfire"] = jobId;
+        //        break;
+        //    case JobType.Persistent:
+        //        var minuteInterval = job.Interval / 60;
+        //        if (minuteInterval < 1)
+        //        {
+        //            minuteInterval = 1;
+        //        }
+        //        RecurringJob.AddOrUpdate<HangfireJobSimpleAdapter>(
+        //            adapter => adapter.ExecuteAsync(jobType, jobData.ToImmutableDictionary()),
+        //            Cron.MinuteInterval(minuteInterval));
+        //        break;
+        //    case JobType.Period:
+        //        RecurringJob.AddOrUpdate<HangfireJobSimpleAdapter>(
+        //            adapter => adapter.ExecuteAsync(jobType, jobData.ToImmutableDictionary()),
+        //            job.Cron,
+        //            queue: job.Group);
+        //        break;
+        //}
 
         return Task.FromResult(true);
     }
 
-    public Task QueuesAsync(IEnumerable<JobInfo> jobs)
+    
+    public Task<bool> QueueAsync(JobInfo job, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
 
-    public Task<bool> RemoveAsync(JobInfo job)
+    public Task QueuesAsync(IEnumerable<JobInfo> jobs, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
 
-    public Task ResumeAsync(JobInfo job)
+    public Task<bool> ExistsAsync(JobInfo job, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
 
-    public Task<bool> ShutdownAsync()
+    public Task TriggerAsync(JobInfo job, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
 
-    public Task<bool> StartAsync()
+    public Task PauseAsync(JobInfo job, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
 
-    public Task<bool> StopAsync()
+    public Task ResumeAsync(JobInfo job, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
 
-    public Task TriggerAsync(JobInfo job)
+    public Task<bool> RemoveAsync(JobInfo job, CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<bool> StartAsync(CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<bool> StopAsync(CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<bool> ShutdownAsync(CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }

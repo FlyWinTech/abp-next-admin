@@ -1,0 +1,12 @@
+﻿{
+  "culture": "en",
+  "texts": {
+    "RobotTasks": "RobotTasks",
+    "Publish RobotTask": "Publish RobotTask",
+    "Send RobotTasks to subscriptions.": "Send RobotTasks to subscriptions.",
+    "Data to send.": "Data to send.",
+    "If true, It sends the exact same data as the parameter to clients.": "If true, It sends the exact same data as the parameter to clients.",
+    "If true, RobotTask will only contain given headers. If false given headers will be added to predefined headers in subscription.": "If true, RobotTask will only contain given headers. If false given headers will be added to predefined headers in subscription.",
+    "That headers will be sent with the RobotTask.": "That headers will be sent with the RobotTask."
+  }
+}
