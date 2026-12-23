@@ -16,6 +16,11 @@ public static class ElsaWorkflowPermissions
         public const string Refresh = ElsaPermissionVerbs.Actions + ":" + Default + ":" + ElsaPermissionVerbs.Refresh;
         public const string Reload = ElsaPermissionVerbs.Reload + ":" + Default + ":" + ElsaPermissionVerbs.Reload;
     }
+    public static class Labels
+    {
+        public const string Default = "labels";
+        public const string View = ElsaPermissionVerbs.View + ":" + Default;
+    }
     public static class Instances
     {
         public const string Default = "workflow-instances";

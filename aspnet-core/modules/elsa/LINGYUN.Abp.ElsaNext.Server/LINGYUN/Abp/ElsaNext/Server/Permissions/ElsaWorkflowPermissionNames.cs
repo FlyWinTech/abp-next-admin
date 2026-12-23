@@ -37,4 +37,9 @@ public static class ElsaWorkflowPermissionNames
             public const string Update = Default + ".Update";
         }
     }
+    public static class Labels
+    {
+        public const string Default = Prefix + ".Labels";
+        public const string View = Default + ".View";
+    }
 }

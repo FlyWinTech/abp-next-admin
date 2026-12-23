@@ -12,4 +12,5 @@ public static class ElsaPermissionVerbs
     public const string Refresh = "refresh";
     public const string Reload = "reload";
     public const string Cancel = "cancel";
+    public const string View = "view";
 }

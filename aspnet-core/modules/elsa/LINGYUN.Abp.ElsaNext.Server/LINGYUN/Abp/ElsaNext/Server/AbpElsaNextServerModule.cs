@@ -146,6 +146,13 @@ public class AbpElsaNextServerModule : AbpModule
             options.MapPermission(
                 ElsaWorkflowPermissionNames.Instances.Variables.Update,
                 ElsaWorkflowPermissions.Instances.Write);
+
+            options.MapPermission(
+               ElsaWorkflowPermissionNames.Labels.Default,
+               ElsaWorkflowPermissions.Labels.Default);
+            options.MapPermission(
+               ElsaWorkflowPermissionNames.Labels.View,
+               ElsaWorkflowPermissions.Labels.View);
         });
     }
 }

@@ -482,8 +482,6 @@
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.Studio.Notifications.Blazor/LINGYUN.Abp.ElsaNext.Studio.Notifications.Blazor.csproj" />
   </Folder>
   <Folder Name="/modules/workflow/elsa3/robot-tasks/">
-    <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.RobotTasks.EntityFrameworkCore.PostgreSql/LINGYUN.Abp.ElsaNext.RobotTasks.EntityFrameworkCore.PostgreSql.csproj" />
-    <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.RobotTasks.EntityFrameworkCore/LINGYUN.Abp.ElsaNext.RobotTasks.EntityFrameworkCore.csproj" />
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.RobotTasks/LINGYUN.Abp.ElsaNext.RobotTasks.csproj" />
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.Studio.RobotTasks.Blazor/LINGYUN.Abp.ElsaNext.Studio.RobotTasks.Blazor.csproj" />
   </Folder>
