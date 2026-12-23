@@ -25,7 +25,7 @@
 		<PackageReference Include="Volo.Abp.Timing" />
 		<PackageReference Include="Volo.Abp.Threading" />
 		<PackageReference Include="Volo.Abp.Json" />
-		<PackageReference Include="Elsa" VersionOverride="$(ElsaNextPackageVersion)" />
+		<PackageReference Include="Elsa" VersionOverride="3.11.3" />
 	</ItemGroup>
 
 </Project>

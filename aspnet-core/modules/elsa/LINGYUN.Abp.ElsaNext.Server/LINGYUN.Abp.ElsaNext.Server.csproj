@@ -25,14 +25,14 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Elsa.Api.Common" VersionOverride="$(ElsaNextPackageVersion)" />
-		<PackageReference Include="Elsa.Dashboard.Api" VersionOverride="$(ElsaNextPackageVersion)" />
-		<PackageReference Include="Elsa.Expressions.CSharp" VersionOverride="$(ElsaNextPackageVersion)" />
-		<PackageReference Include="Elsa.Expressions.JavaScript" VersionOverride="$(ElsaNextPackageVersion)" />
-		<PackageReference Include="Elsa.Expressions.Liquid" VersionOverride="$(ElsaNextPackageVersion)" />
-		<PackageReference Include="Elsa.Http" VersionOverride="$(ElsaNextPackageVersion)" />
-		<PackageReference Include="Elsa.Scheduling" VersionOverride="$(ElsaNextPackageVersion)" />
-		<PackageReference Include="Elsa.Workflows.Api" VersionOverride="$(ElsaNextPackageVersion)" />
+		<PackageReference Include="Elsa.Api.Common" VersionOverride="3.11.3" />
+		<PackageReference Include="Elsa.Dashboard.Api" VersionOverride="3.11.3" />
+		<PackageReference Include="Elsa.Expressions.CSharp" VersionOverride="3.11.3" />
+		<PackageReference Include="Elsa.Expressions.JavaScript" VersionOverride="3.11.3" />
+		<PackageReference Include="Elsa.Expressions.Liquid" VersionOverride="3.11.3" />
+		<PackageReference Include="Elsa.Http" VersionOverride="3.11.3" />
+		<PackageReference Include="Elsa.Scheduling" VersionOverride="3.11.3" />
+		<PackageReference Include="Elsa.Workflows.Api" VersionOverride="3.11.3" />
 	</ItemGroup>
 
 	<ItemGroup>
