@@ -23,6 +23,12 @@ public static class ElsaWorkflowPermissionNames
             public const string Delete = Default + ".Delete";
             public const string Revert = Default + ".Revert";
         }
+        public static class Labels
+        {
+            public const string Default = Definitions.Default + ".Labels";
+            public const string Update = Default + ".Update";
+            public const string View = Default + ".View";
+        }
     }
     public static class Instances
     {

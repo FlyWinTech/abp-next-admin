@@ -124,6 +124,15 @@ public class AbpElsaNextServerModule : AbpModule
             options.MapPermission(
                 ElsaWorkflowPermissionNames.Definitions.Versions.Revert,
                 ElsaWorkflowPermissions.Definitions.Publish);
+            options.MapPermission(
+             ElsaWorkflowPermissionNames.Definitions.Labels.Default,
+             ElsaWorkflowPermissions.Definitions.Read);
+            options.MapPermission(
+                ElsaWorkflowPermissionNames.Definitions.Labels.Update,
+                ElsaWorkflowPermissions.DefinitionLabels.Update);
+            options.MapPermission(
+                ElsaWorkflowPermissionNames.Definitions.Labels.View,
+                ElsaWorkflowPermissions.DefinitionLabels.View);
 
             options.MapPermission(
                 ElsaWorkflowPermissionNames.Instances.Default,

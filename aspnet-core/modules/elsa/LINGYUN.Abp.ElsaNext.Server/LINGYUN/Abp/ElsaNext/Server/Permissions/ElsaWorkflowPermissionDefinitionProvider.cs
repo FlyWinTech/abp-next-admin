@@ -65,6 +65,20 @@ public class ElsaWorkflowPermissionDefinitionProvider : PermissionDefinitionProv
             L("Permission:Delete"),
             MultiTenancySides.Host);
 
+        var definitionsLabelPermission = definitionsPermission.AddChild(
+           ElsaWorkflowPermissionNames.Definitions.Labels.Default,
+           L("Permission:Labels"),
+           MultiTenancySides.Host);
+        definitionsLabelPermission.AddChild(
+            ElsaWorkflowPermissionNames.Definitions.Labels.Update,
+            L("Permission:Labels:Update"),
+            MultiTenancySides.Host);
+        definitionsLabelPermission.AddChild(
+            ElsaWorkflowPermissionNames.Definitions.Labels.View,
+            L("Permission:Labels:View"),
+            MultiTenancySides.Host);
+
+
         var instancesPermission = elsaPermission.AddPermission(
            ElsaWorkflowPermissionNames.Instances.Default,
            L("Permission:Instances"),

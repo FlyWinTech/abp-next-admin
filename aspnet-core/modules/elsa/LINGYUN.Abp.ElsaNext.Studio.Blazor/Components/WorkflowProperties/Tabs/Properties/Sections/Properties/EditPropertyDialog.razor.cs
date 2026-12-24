@@ -1,8 +1,9 @@
-using Blazored.FluentValidation;
+﻿using FluentValidation;
 using Elsa.Api.Client.Resources.WorkflowDefinitions.Models;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using MudBlazor;
+using Blazilla;
 
 namespace LINGYUN.Abp.ElsaNext.Studio.Blazor.Components.WorkflowProperties.Tabs.Properties.Sections.Properties;
 
@@ -12,7 +13,8 @@ public partial class EditPropertyDialog
     private readonly PropertyModel _model = new();
     private EditContext _editContext = null!;
     private PropertyModelValidator _validator = null!;
-    private FluentValidationValidator _fluentValidationValidator = null!;
+     private FluentValidator _fluentValidationValidator = null!;
+    
 
     [Parameter] public WorkflowDefinition WorkflowDefinition { get; set; } = null!;
     [Parameter] public PropertyModel? Property { get; set; }
@@ -59,10 +61,8 @@ public partial class EditPropertyDialog
 
     private async Task OnSubmitClicked()
     {
-        if (!await _fluentValidationValidator.ValidateAsync())
-        {
+        if (!await _editContext.ValidateAsync())
             return;
-        }
 
         await OnValidSubmit();
     }
