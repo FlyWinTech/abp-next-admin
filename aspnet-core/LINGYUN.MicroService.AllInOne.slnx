@@ -436,6 +436,14 @@
     <Project Path="modules/webhooks/LINGYUN.Abp.WebhooksManagement.EntityFrameworkCore/LINGYUN.Abp.WebhooksManagement.EntityFrameworkCore.csproj" />
     <Project Path="modules/webhooks/LINGYUN.Abp.WebhooksManagement.HttpApi/LINGYUN.Abp.WebhooksManagement.HttpApi.csproj" />
   </Folder>
+  <Folder Name="/modules/wms/">
+    <Project Path="modules/wms/LINGYUN.Abp.Wms.Application.Contracts/LINGYUN.Abp.Wms.Application.Contracts.csproj" />
+    <Project Path="modules/wms/LINGYUN.Abp.Wms.Application/LINGYUN.Abp.Wms.Application.csproj" />
+    <Project Path="modules/wms/LINGYUN.Abp.Wms.Domain.Shared/LINGYUN.Abp.Wms.Domain.Shared.csproj" />
+    <Project Path="modules/wms/LINGYUN.Abp.Wms.Domain/LINGYUN.Abp.Wms.Domain.csproj" />
+    <Project Path="modules/wms/LINGYUN.Abp.Wms.EntityFrameworkCore/LINGYUN.Abp.Wms.EntityFrameworkCore.csproj" />
+    <Project Path="modules/wms/LINGYUN.Abp.Wms.HttpApi/LINGYUN.Abp.Wms.HttpApi.csproj" />
+  </Folder>
   <Folder Name="/modules/workflow/" />
   <Folder Name="/modules/workflow/elsa3/">
     <Project Path="modules/elsa/LINGYUN.Abp.ElsaNext.Server/LINGYUN.Abp.ElsaNext.Server.csproj" />
