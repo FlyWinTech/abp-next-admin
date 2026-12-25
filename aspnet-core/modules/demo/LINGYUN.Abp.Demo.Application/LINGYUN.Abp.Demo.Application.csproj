@@ -17,6 +17,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="Volo.Abp.Ddd.Application" />
+		<PackageReference Include="Elsa" VersionOverride="3.11.3" />
 	</ItemGroup>
 
 	<ItemGroup>

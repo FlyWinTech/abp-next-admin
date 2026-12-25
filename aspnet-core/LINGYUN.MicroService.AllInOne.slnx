@@ -379,6 +379,14 @@
     <Project Path="modules/project/LINGYUN.Abp.ProjectManagement.EntityFrameworkCore/LINGYUN.Abp.ProjectManagement.EntityFrameworkCore.csproj" />
     <Project Path="modules/project/LINGYUN.Abp.ProjectManagement.HttpApi/LINGYUN.Abp.ProjectManagement.HttpApi.csproj" />
   </Folder>
+  <Folder Name="/modules/rcs/">
+    <Project Path="modules/rcs/LINGYUN.Abp.Rcs.Application.Contracts/LINGYUN.Abp.Rcs.Application.Contracts.csproj" />
+    <Project Path="modules/rcs/LINGYUN.Abp.Rcs.Application/LINGYUN.Abp.Rcs.Application.csproj" />
+    <Project Path="modules/rcs/LINGYUN.Abp.Rcs.Domain.Shared/LINGYUN.Abp.Rcs.Domain.Shared.csproj" />
+    <Project Path="modules/rcs/LINGYUN.Abp.Rcs.Domain/LINGYUN.Abp.Rcs.Domain.csproj" />
+    <Project Path="modules/rcs/LINGYUN.Abp.Rcs.EntityFrameworkCore/LINGYUN.Abp.Rcs.EntityFrameworkCore.csproj" />
+    <Project Path="modules/rcs/LINGYUN.Abp.Rcs.HttpApi/LINGYUN.Abp.Rcs.HttpApi.csproj" />
+  </Folder>
   <Folder Name="/modules/saas/">
     <Project Path="modules/saas/LINGYUN.Abp.Saas.Application.Contracts/LINGYUN.Abp.Saas.Application.Contracts.csproj" />
     <Project Path="modules/saas/LINGYUN.Abp.Saas.Application/LINGYUN.Abp.Saas.Application.csproj" />

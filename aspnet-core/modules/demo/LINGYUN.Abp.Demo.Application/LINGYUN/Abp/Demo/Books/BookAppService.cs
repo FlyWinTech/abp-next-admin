@@ -1,12 +1,21 @@
-﻿using LINGYUN.Abp.DataProtection;
+﻿using Elsa.Common.Models;
+using Elsa.Workflows.Management;
+using Elsa.Workflows.Management.Entities;
+using Elsa.Workflows.Management.Models;
+using Elsa.Workflows.Management.Services;
+using Elsa.Workflows.Runtime;
+using Elsa.Workflows.Runtime.Requests;
+using LINGYUN.Abp.DataProtection;
 using LINGYUN.Abp.DataProtection.Models;
 using LINGYUN.Abp.Demo.Authors;
 using LINGYUN.Abp.Demo.Localization;
 using LINGYUN.Abp.Demo.Permissions;
 using LINGYUN.Abp.Exporter;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.DependencyInjection;
 using System.Linq.Dynamic.Core;
 using System.Linq.Expressions;
+using Volo.Abp;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Content;
 using Volo.Abp.Domain.Entities;
@@ -114,6 +123,62 @@ public class BookAppService : DemoApplicationServiceBase, IBookAppService //impl
 
     public async virtual Task<PagedResultDto<BookDto>> GetListAsync(BookGetListInput input)
     {
+
+        //
+
+        //var runtime = LazyServiceProvider.GetRequiredService<IWorkflowRuntime>();
+
+        //var startResult = await runtime.StartWorkflowAsync(
+        //    definitionId: "my-order-workflow-def-id",
+        //    version: null, // null 取最新发布版本
+        //    input: new { OrderId = 123, CustomerName = "Test" }
+        //);
+
+        //if (startResult.WorkflowInstance != null)
+        //{
+        //    // 实例 ID，后续恢复、查询状态用
+        //    var instanceId = startResult.WorkflowInstance.Id;
+        //}
+
+        var definitionId = "3a25bcbb58e30339a5f8f66edd47a196";
+        var _workflowDefinitionService = LazyServiceProvider.GetRequiredService<IWorkflowDefinitionService>();
+        var workflowGraph = await _workflowDefinitionService.FindWorkflowGraphAsync(definitionId, VersionOptions.Published);
+
+        if (workflowGraph == null)
+            throw new($"Workflow definition with ID '{definitionId}' not found");
+
+        var input1 = new Dictionary<string, object?>
+        {
+            ["AgvTaskId"] = "agvTaskId",
+            ["StartPoint"] = "P001",
+            ["ActionType"] = "Dock"
+        };
+        var _workflowDispatcher = LazyServiceProvider.GetRequiredService<IWorkflowDispatcher>();
+
+        var dispatchResult = await _workflowDispatcher.DispatchAsync(new DispatchWorkflowDefinitionRequest(workflowGraph.Workflow.Identity.Id)
+        {
+            
+            Input = input1,
+            CorrelationId = "agvTaskId.ToString()", // 业务主键关联
+            InstanceId = null,
+        },new DispatchWorkflowOptions());
+
+        if (!dispatchResult.Succeeded)
+        {
+            throw new UserFriendlyException("工作流调度失败：" );
+        }
+
+        //return dispatchResult.WorkflowInstanceId;
+
+        //var instanceStore = serviceProvider.GetRequiredService<IWorkflowInstanceStore>();
+        //var instance = await instanceStore.FindByIdAsync(workflowInstanceId);
+
+        //if (instance != null)
+        //{
+        //    // instance.Status: Running / Completed / Suspended / Failed
+        //}
+
+
         Expression<Func<Book, bool>> expression = _ => true;
         if (!input.Filter.IsNullOrWhiteSpace())
         {
