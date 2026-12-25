@@ -419,7 +419,7 @@
   <Folder Name="/modules/tcp/">
     <Project Path="modules/tcp/LINGYUN.Abp.Tcp.Domain.Shared/LINGYUN.Abp.Tcp.Domain.Shared.csproj" />
     <Project Path="modules/tcp/LINGYUN.Abp.Tcp.Domain/LINGYUN.Abp.Tcp.Domain.csproj" />
-    <Project Path="modules/tcp/LINGYUN.Abp.Tcp.Robot/LINGYUN.Abp.Tcp.Robot.csproj" />
+    <Project Path="modules/tcp/LINGYUN.Abp.Tcp.Robot.Seer/LINGYUN.Abp.Tcp.Robot.Seer.csproj" />
   </Folder>
   <Folder Name="/modules/text-templating/">
     <Project Path="modules/text-templating/LINGYUN.Abp.TextTemplating.Application.Contracts/LINGYUN.Abp.TextTemplating.Application.Contracts.csproj" />

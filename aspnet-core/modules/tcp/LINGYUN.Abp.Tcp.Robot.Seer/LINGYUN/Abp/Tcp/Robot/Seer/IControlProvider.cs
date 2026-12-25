@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace LINGYUN.Abp.Tcp.Robot;
+namespace LINGYUN.Abp.Tcp.Robot.Seer;
 
-internal interface IOtherProvider
+internal interface IControlProvider
 {
 }

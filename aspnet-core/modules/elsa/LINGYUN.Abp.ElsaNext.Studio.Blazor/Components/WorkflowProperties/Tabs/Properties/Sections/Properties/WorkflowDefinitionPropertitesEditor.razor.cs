@@ -1,4 +1,4 @@
-using Elsa.Api.Client.Resources.WorkflowDefinitions.Models;
+﻿using Elsa.Api.Client.Resources.WorkflowDefinitions.Models;
 using Elsa.Studio.Workflows.UI.Contracts;
 using Microsoft.AspNetCore.Components;
 using MudBlazor;
@@ -19,7 +19,7 @@ public partial class WorkflowDefinitionPropertitesEditor
 
     private bool IsReadOnly => Workspace?.IsReadOnly ?? true;
     private ICollection<PropertyModel> Properties => WorkflowDefinition.CustomProperties
-        .Select(x => new PropertyModel(x.Key, x.Value.ToString()!))
+        .Select(x => new PropertyModel(x.Key, x.Value?.ToString()!))
         .ToList();
 
     private async Task RaiseWorkflowDefinitionUpdatedAsync()

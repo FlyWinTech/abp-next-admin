@@ -3,12 +3,12 @@ using Volo.Abp.Domain;
 using Volo.Abp.Localization;
 using Volo.Abp.Modularity;
 
-namespace LINGYUN.Abp.Tcp.Robot;
+namespace LINGYUN.Abp.Tcp.Robot.Seer;
 
 [DependsOn(
     typeof(AbpDddDomainModule),
     typeof(AbpTcpDomainModule))]
-public class AbpTcpRobotDomainModule : AbpModule
+public class AbpTcpRobotSeerDomainModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)
     {

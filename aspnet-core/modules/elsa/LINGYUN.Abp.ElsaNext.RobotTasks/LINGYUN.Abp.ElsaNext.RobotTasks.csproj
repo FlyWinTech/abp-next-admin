@@ -28,7 +28,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\tcp\LINGYUN.Abp.Tcp.Robot\LINGYUN.Abp.Tcp.Robot.csproj" />
+		<ProjectReference Include="..\..\tcp\LINGYUN.Abp.Tcp.Robot.Seer\LINGYUN.Abp.Tcp.Robot.Seer.csproj" />
 		<ProjectReference Include="..\LINGYUN.Abp.ElsaNext\LINGYUN.Abp.ElsaNext.csproj" />
 	</ItemGroup>
 

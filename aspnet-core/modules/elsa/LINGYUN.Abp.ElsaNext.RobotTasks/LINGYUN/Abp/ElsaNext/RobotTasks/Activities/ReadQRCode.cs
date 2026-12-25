@@ -3,6 +3,7 @@ using Elsa.Workflows;
 using Elsa.Workflows.Attributes;
 using Elsa.Workflows.Models;
 using LINGYUN.Abp.Tcp.Robot;
+using LINGYUN.Abp.Tcp.Robot.Seer;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace LINGYUN.Abp.ElsaNext.RobotTasks.Activities;

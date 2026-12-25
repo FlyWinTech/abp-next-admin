@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace LINGYUN.Abp.Tcp.Robot.Seer;
+
+public class NavigationProvider : INavigationProvider
+{
+    private readonly IConfigureProvider _configureProvider;
+
+    public NavigationProvider(IConfigureProvider configureProvider)
+    {
+        _configureProvider = configureProvider;
+    }
+
+    public Task<RobotTaskGoTargetRes> GoTarget(ReqTBase<RobotTaskGoTargetReq> input)
+    {
+        _configureProvider.Lock(new ReqTBase<RobotConfigLockReq> { RobotIp = input.RobotIp });
+        throw new NotImplementedException();
+    }
+
+    public Task<RobotTaskGoTargetListRes> GoTargetList(ReqTBase<RobotTaskGoTargetListReq> input)
+    {
+        _configureProvider.Lock(new ReqTBase<RobotConfigLockReq> { RobotIp = input.RobotIp });
+        throw new NotImplementedException();
+    }
+}
