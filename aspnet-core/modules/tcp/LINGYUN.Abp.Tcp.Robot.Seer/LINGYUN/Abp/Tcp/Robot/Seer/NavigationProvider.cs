@@ -13,6 +13,11 @@ public class NavigationProvider : INavigationProvider
         _configureProvider = configureProvider;
     }
 
+    public Task<RobotTaskTargetPathRes> GetTargetPath(ReqTBase<RobotTaskTargetPathReq> input)
+    {
+        throw new NotImplementedException();
+    }
+
     public Task<RobotTaskGoTargetRes> GoTarget(ReqTBase<RobotTaskGoTargetReq> input)
     {
         _configureProvider.Lock(new ReqTBase<RobotConfigLockReq> { RobotIp = input.RobotIp });

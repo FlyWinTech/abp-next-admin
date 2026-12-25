@@ -2,6 +2,7 @@
 using Elsa.Workflows;
 using Elsa.Workflows.Attributes;
 using Elsa.Workflows.Models;
+using LINGYUN.Abp.Rcs.Robots;
 using LINGYUN.Abp.Tcp.Robot;
 using LINGYUN.Abp.Tcp.Robot.Seer;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,6 +19,11 @@ public class Navigation : CodeActivity
 
     [Input(Description = "Path")]
     public Input<string> Path { get; set; } = default!;
+
+    [Input(Description = "RobotId")]
+    public Input<Guid?> RobotId { get; set; } = default!;
+    [Input(Description = "RobotId")]
+    public Input<RobotType?> RobotType { get; set; } = default!;
     protected async override ValueTask ExecuteAsync(ActivityExecutionContext context)
     {
         var ServiceScopeFactory = context.GetRequiredService<IServiceScopeFactory>();
@@ -33,7 +39,7 @@ public class Navigation : CodeActivity
         List<string> routes = new();
         if (path.IsNullOrEmpty())
         {
-
+            await _navigationProvider.GetTargetPath(new ReqTBase<RobotTaskTargetPathReq> { });
         }
         else
         {
@@ -43,19 +49,14 @@ public class Navigation : CodeActivity
         {
 
         });
-
-        //RobotTaskHeader? RobotTaskHeader = null;
-        //var headers = Headers.GetOrDefault(context);
-        //if (headers != null)
-        //{
-        //    var useOnlyGivenHeaders = UseOnlyGivenHeaders.GetOrDefault(context) ?? false;
-        //    RobotTaskHeader = new RobotTaskHeader
-        //    {
-        //        UseOnlyGivenHeaders = useOnlyGivenHeaders,
-        //        Headers = headers,
-        //    };
-        //}
-
-
+        await this.NavigatingMonitor(_statusProvider);
+    }
+    private async Task NavigatingMonitor(IStatusProvider _statusProvider)
+    {
+        var taskInfo = await _statusProvider.StatusTask(new ReqTBase<RobotStatusTaskReq> { });
+        while (true)
+        {
+            await Task.Delay(500);
+        }
     }
 }

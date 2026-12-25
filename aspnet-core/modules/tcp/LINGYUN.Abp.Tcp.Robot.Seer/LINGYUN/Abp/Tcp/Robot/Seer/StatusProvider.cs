@@ -11,4 +11,9 @@ public class StatusProvider : IStatusProvider
     {
         throw new NotImplementedException();
     }
+
+    public Task<RobotStatusTaskRes> StatusTask(ReqTBase<RobotStatusTaskReq> input)
+    {
+        throw new NotImplementedException();
+    }
 }

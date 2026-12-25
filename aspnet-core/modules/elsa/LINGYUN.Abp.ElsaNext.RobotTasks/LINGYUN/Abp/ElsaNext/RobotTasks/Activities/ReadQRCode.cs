@@ -8,8 +8,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace LINGYUN.Abp.ElsaNext.RobotTasks.Activities;
 
-[Activity("Elsa", "RobotTasks", "ReadQRCode", Kind = ActivityKind.Task)]
-public class ReadQRCode : CodeActivity
+[Activity("Elsa", "RobotTasks", "ReadQrCode", Kind = ActivityKind.Task)]
+public class ReadQrCode : CodeActivity
 {
     [Input(Description = "Start Point")]
     public Input<string> StartPoint { get; set; } = default!;

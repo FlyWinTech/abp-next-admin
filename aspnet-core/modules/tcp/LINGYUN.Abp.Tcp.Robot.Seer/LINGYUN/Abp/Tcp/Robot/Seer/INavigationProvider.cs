@@ -22,4 +22,11 @@ public interface INavigationProvider : ISingletonDependency
     /// <param name="input"></param>
     /// <returns></returns>
     Task<RobotTaskGoTargetListRes> GoTargetList(ReqTBase<RobotTaskGoTargetListReq> input);
+    /// <summary>
+    /// - 编号: 3053 (0x0BED)
+    /// 获取路径导航的路径
+    /// </summary>
+    /// <returns></returns>
+    Task<RobotTaskTargetPathRes> GetTargetPath(ReqTBase<RobotTaskTargetPathReq> input);
+
 }
