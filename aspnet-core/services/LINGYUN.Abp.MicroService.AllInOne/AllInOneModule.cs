@@ -1,5 +1,9 @@
 ﻿using LINGYUN.Abp.ElsaNext.RobotTasks;
 using LINGYUN.Abp.ElsaNext.Studio.RobotTasks.Blazor;
+using LINGYUN.Abp.Rcs;
+using LINGYUN.Abp.Rcs.EntityFrameworkCore;
+using LINGYUN.Abp.Wms;
+using LINGYUN.Abp.Wms.EntityFrameworkCore;
 
 namespace LINGYUN.Abp.MicroService.AllInOne;
 
@@ -289,6 +293,20 @@ namespace LINGYUN.Abp.MicroService.AllInOne;
     typeof(AbpDemoHttpApiModule),
     // Demo模块 实体框架
     typeof(AbpDemoEntityFrameworkCoreModule),
+
+    // Rcs模块 应用服务
+    typeof(AbpRcsApplicationModule),
+    // Rcs模块 控制器
+    typeof(AbpRcsHttpApiModule),
+    // Rcs模块 实体框架
+    typeof(AbpRcsEntityFrameworkCoreModule),
+
+    // Wms模块 应用服务
+    typeof(AbpWmsApplicationModule),
+    // Wms模块 控制器
+    typeof(AbpWmsHttpApiModule),
+    // Wms模块 实体框架
+    typeof(AbpWmsEntityFrameworkCoreModule),
 
     // Dapr模块 客户端
     typeof(AbpDaprClientModule),

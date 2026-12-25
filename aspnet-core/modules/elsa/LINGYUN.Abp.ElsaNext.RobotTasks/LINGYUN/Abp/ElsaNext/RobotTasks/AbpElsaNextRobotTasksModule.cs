@@ -2,6 +2,7 @@
 using Elsa.Features.Services;
 using LINGYUN.Abp.ElsaNext.Localization;
 using LINGYUN.Abp.ElsaNext.RobotTasks.Extensions;
+using LINGYUN.Abp.Tcp.Robot;
 using Microsoft.Extensions.Configuration;
 using Volo.Abp.Localization;
 using Volo.Abp.Modularity;
@@ -10,7 +11,8 @@ using Volo.Abp.VirtualFileSystem;
 
 namespace LINGYUN.Abp.ElsaNext.RobotTasks;
 
-[DependsOn(typeof(AbpElsaNextModule))]
+[DependsOn(typeof(AbpElsaNextModule),
+    typeof(AbpTcpRobotDomainModule))]
 public class AbpElsaNextRobotTasksModule : AbpModule
 {
     public override void PreConfigureServices(ServiceConfigurationContext context)

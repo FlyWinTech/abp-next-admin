@@ -14,6 +14,7 @@
   <!-- Abp Framework -->
   <ItemGroup>
     <PackageVersion Include="Elsa.Workflows.Api" Version="3.11.3" />
+    <PackageVersion Include="TouchSocket" Version="4.3.11" />
     <PackageVersion Include="Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite" Version="5.7.0" />
     <PackageVersion Include="Volo.Abp.AspNetCore.Components.Server.MudBlazorLeptonXLiteTheme" Version="5.7.0" />
     <PackageVersion Include="Volo.Abp.AI" Version="$(VoloAbpPackageVersion)" />

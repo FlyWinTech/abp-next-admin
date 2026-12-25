@@ -416,6 +416,11 @@
     <Project Path="modules/task-management/LINGYUN.Abp.TaskManagement.HttpApi.Client/LINGYUN.Abp.TaskManagement.HttpApi.Client.csproj" />
     <Project Path="modules/task-management/LINGYUN.Abp.TaskManagement.HttpApi/LINGYUN.Abp.TaskManagement.HttpApi.csproj" />
   </Folder>
+  <Folder Name="/modules/tcp/">
+    <Project Path="modules/tcp/LINGYUN.Abp.Tcp.Domain.Shared/LINGYUN.Abp.Tcp.Domain.Shared.csproj" />
+    <Project Path="modules/tcp/LINGYUN.Abp.Tcp.Domain/LINGYUN.Abp.Tcp.Domain.csproj" />
+    <Project Path="modules/tcp/LINGYUN.Abp.Tcp.Robot/LINGYUN.Abp.Tcp.Robot.csproj" />
+  </Folder>
   <Folder Name="/modules/text-templating/">
     <Project Path="modules/text-templating/LINGYUN.Abp.TextTemplating.Application.Contracts/LINGYUN.Abp.TextTemplating.Application.Contracts.csproj" />
     <Project Path="modules/text-templating/LINGYUN.Abp.TextTemplating.Application/LINGYUN.Abp.TextTemplating.Application.csproj" />

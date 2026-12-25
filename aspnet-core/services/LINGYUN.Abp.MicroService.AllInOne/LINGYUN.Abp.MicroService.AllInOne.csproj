@@ -201,6 +201,9 @@
 		<ProjectReference Include="..\..\modules\openIddict\LINGYUN.Abp.OpenIddict.QrCode\LINGYUN.Abp.OpenIddict.QrCode.csproj" />
 		<ProjectReference Include="..\..\modules\platform\LINGYUN.Platform.Jobs\LINGYUN.Platform.Jobs.csproj" />
 		<ProjectReference Include="..\..\modules\rcs\LINGYUN.Abp.Rcs.Abstractions\LINGYUN.Abp.Rcs.Abstractions.csproj" />
+		<ProjectReference Include="..\..\modules\rcs\LINGYUN.Abp.Rcs.Application\LINGYUN.Abp.Rcs.Application.csproj" />
+		<ProjectReference Include="..\..\modules\rcs\LINGYUN.Abp.Rcs.EntityFrameworkCore\LINGYUN.Abp.Rcs.EntityFrameworkCore.csproj" />
+		<ProjectReference Include="..\..\modules\rcs\LINGYUN.Abp.Rcs.HttpApi\LINGYUN.Abp.Rcs.HttpApi.csproj" />
 		<ProjectReference Include="..\..\modules\realtime-message\LINGYUN.Abp.IM.SignalR\LINGYUN.Abp.IM.SignalR.csproj" />
 		<ProjectReference Include="..\..\modules\realtime-message\LINGYUN.Abp.IM\LINGYUN.Abp.IM.csproj" />
 		<ProjectReference Include="..\..\modules\realtime-message\LINGYUN.Abp.MessageService.Application.Contracts\LINGYUN.Abp.MessageService.Application.Contracts.csproj" />
@@ -324,6 +327,9 @@
 		<ProjectReference Include="..\..\modules\elsa\LINGYUN.Abp.ElsaNext.Labels\LINGYUN.Abp.ElsaNext.Labels.csproj" />
 		<ProjectReference Include="..\..\modules\elsa\LINGYUN.Abp.ElsaNext.Notifications\LINGYUN.Abp.ElsaNext.Notifications.csproj" />
 		<ProjectReference Include="..\..\modules\elsa\LINGYUN.Abp.ElsaNext.Webhooks\LINGYUN.Abp.ElsaNext.Webhooks.csproj" />
+		<ProjectReference Include="..\..\modules\wms\LINGYUN.Abp.Wms.Application\LINGYUN.Abp.Wms.Application.csproj" />
+		<ProjectReference Include="..\..\modules\wms\LINGYUN.Abp.Wms.EntityFrameworkCore\LINGYUN.Abp.Wms.EntityFrameworkCore.csproj" />
+		<ProjectReference Include="..\..\modules\wms\LINGYUN.Abp.Wms.HttpApi\LINGYUN.Abp.Wms.HttpApi.csproj" />
 	</ItemGroup>
 
 </Project>

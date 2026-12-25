@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Volo.Abp.DependencyInjection;
+
+namespace LINGYUN.Abp.Tcp.Robot;
+
+public interface INavigationProvider : ISingletonDependency
+{
+    /// <summary>
+    /// - 编号: 3066 (0x0BFA)
+    /// 指定路径导航
+    /// 通常这个api需要配合查询机器人任务状态，来查询当前机器人到点状态
+    /// </summary>
+    Task<RobotTaskGoTargetListRes> GoTargetList(ReqTBase<RobotTaskGoTargetListReq> input);
+}
