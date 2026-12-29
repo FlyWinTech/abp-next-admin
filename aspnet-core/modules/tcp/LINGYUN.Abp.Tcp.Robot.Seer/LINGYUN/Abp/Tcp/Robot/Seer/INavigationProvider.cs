@@ -5,7 +5,7 @@ using Volo.Abp.DependencyInjection;
 
 namespace LINGYUN.Abp.Tcp.Robot.Seer;
 
-public interface INavigationProvider : ISingletonDependency
+public interface INavigationProvider : ITransientDependency// ISingletonDependency
 {
     /// <summary>
     /// 

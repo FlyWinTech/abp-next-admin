@@ -5,7 +5,7 @@ using Volo.Abp.DependencyInjection;
 
 namespace LINGYUN.Abp.Tcp.Robot.Seer;
 
-public interface IStatusProvider : ISingletonDependency
+public interface IStatusProvider : ITransientDependency// ISingletonDependency
 {
     Task<RobotStatusCurrentLockRes> CurrentLock(ReqTBase<RobotStatusCurrentLockReq> input);
     /// <summary>

@@ -22,10 +22,11 @@ public class Navigation : CodeActivity
 
     [Input(Description = "RobotId")]
     public Input<Guid?> RobotId { get; set; } = default!;
-    [Input(Description = "RobotId")]
+    [Input(Description = "RobotType")]
     public Input<RobotType?> RobotType { get; set; } = default!;
     protected async override ValueTask ExecuteAsync(ActivityExecutionContext context)
     {
+        var a = context.GetRequiredService<IStatusProvider>();
         var ServiceScopeFactory = context.GetRequiredService<IServiceScopeFactory>();
         using var scope = ServiceScopeFactory.CreateScope();
 

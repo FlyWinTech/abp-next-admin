@@ -6,16 +6,13 @@ namespace LINGYUN.Abp.Tcp.Robot.Seer;
 
 public class ReqBase
 {
+    public string RobotIp { get; set; }
+    public string Head { get; set; }
     public ReqBase()
     {
+       
     }
-    public string RobotIp { get; set; }
-
-    public ReqBase(string robotIp)
-    {
-        RobotIp = robotIp;
-    }
-    public object? Body { get; set; }
+    public string Body { get; set; }
 
 
 }

@@ -23,9 +23,8 @@ namespace LINGYUN.Abp.MicroService.AllInOne.EventBus.Distributed
         /// <returns></returns>
         public async Task HandleEventAsync(EntityCreatedEto<RobotTaskEto> eventData)
         {
-            var localUserCreateEventData = new EntityCreatedEventData<RobotTaskEto>(eventData.Entity);
-
-            await _localEventBus.PublishAsync(localUserCreateEventData);
+            var localRobotTaskCreateEventData = new EntityCreatedEventData<RobotTaskEto>(eventData.Entity);
+            await _localEventBus.PublishAsync(localRobotTaskCreateEventData);
         }
     }
 }

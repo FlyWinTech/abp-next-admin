@@ -13,20 +13,21 @@ public class NavigationProvider : INavigationProvider
         _configureProvider = configureProvider;
     }
 
-    public Task<RobotTaskTargetPathRes> GetTargetPath(ReqTBase<RobotTaskTargetPathReq> input)
+    public async Task<RobotTaskTargetPathRes> GetTargetPath(ReqTBase<RobotTaskTargetPathReq> input)
     {
+        await _configureProvider.Lock(new ReqTBase<RobotConfigLockReq> { RobotIp = input.RobotIp });
         throw new NotImplementedException();
     }
 
-    public Task<RobotTaskGoTargetRes> GoTarget(ReqTBase<RobotTaskGoTargetReq> input)
+    public async Task<RobotTaskGoTargetRes> GoTarget(ReqTBase<RobotTaskGoTargetReq> input)
     {
-        _configureProvider.Lock(new ReqTBase<RobotConfigLockReq> { RobotIp = input.RobotIp });
+        await _configureProvider.Lock(new ReqTBase<RobotConfigLockReq> { RobotIp = input.RobotIp });
         throw new NotImplementedException();
     }
 
-    public Task<RobotTaskGoTargetListRes> GoTargetList(ReqTBase<RobotTaskGoTargetListReq> input)
+    public async Task<RobotTaskGoTargetListRes> GoTargetList(ReqTBase<RobotTaskGoTargetListReq> input)
     {
-        _configureProvider.Lock(new ReqTBase<RobotConfigLockReq> { RobotIp = input.RobotIp });
+        await _configureProvider.Lock(new ReqTBase<RobotConfigLockReq> { RobotIp = input.RobotIp });
         throw new NotImplementedException();
     }
 }

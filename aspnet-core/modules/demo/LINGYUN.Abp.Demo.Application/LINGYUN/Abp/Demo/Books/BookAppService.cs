@@ -11,7 +11,9 @@ using LINGYUN.Abp.Demo.Authors;
 using LINGYUN.Abp.Demo.Localization;
 using LINGYUN.Abp.Demo.Permissions;
 using LINGYUN.Abp.Exporter;
+using LINGYUN.Abp.Rcs.RobotTasks;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using System.Linq.Dynamic.Core;
 using System.Linq.Expressions;
@@ -19,6 +21,8 @@ using Volo.Abp;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Content;
 using Volo.Abp.Domain.Entities;
+using Volo.Abp.Domain.Entities.Events;
+using Volo.Abp.EventBus.Local;
 using Volo.Abp.Localization;
 
 namespace LINGYUN.Abp.Demo.Books;
@@ -32,6 +36,7 @@ public class BookAppService : DemoApplicationServiceBase, IBookAppService //impl
 
     private readonly IExcelExporterProvider _exporterProvider;
     private readonly IExcelImporterProvider _importerProvider;
+    private readonly ILocalEventBus _localEventBus;
 
     protected IDataAccessEntityTypeInfoProvider EntityTypeInfoProvider => LazyServiceProvider.LazyGetRequiredService<IDataAccessEntityTypeInfoProvider>();
 
@@ -40,7 +45,8 @@ public class BookAppService : DemoApplicationServiceBase, IBookAppService //impl
         IExcelImporterProvider importerProvider,
         IBookRepository bookRepository,
         AuthorManager authorManager,
-        IAuthorRepository authorRepository)
+        IAuthorRepository authorRepository,
+        ILocalEventBus localEventBus)
     {
         _exporterProvider = exporterProvider;
         _importerProvider = importerProvider;
@@ -50,6 +56,7 @@ public class BookAppService : DemoApplicationServiceBase, IBookAppService //impl
 
         LocalizationResource = typeof(DemoResource);
         ObjectMapperContext = typeof(AbpDemoApplicationModule);
+        _localEventBus = localEventBus;
     }
 
     [Authorize(DemoPermissions.Books.Create)]
@@ -124,59 +131,40 @@ public class BookAppService : DemoApplicationServiceBase, IBookAppService //impl
     public async virtual Task<PagedResultDto<BookDto>> GetListAsync(BookGetListInput input)
     {
 
-        //
+        var localRobotTaskCreateEventData = new EntityCreatedEventData<RobotTaskEto>(new RobotTaskEto { });
+        await _localEventBus.PublishAsync(localRobotTaskCreateEventData);
 
-        //var runtime = LazyServiceProvider.GetRequiredService<IWorkflowRuntime>();
+         
 
-        //var startResult = await runtime.StartWorkflowAsync(
-        //    definitionId: "my-order-workflow-def-id",
-        //    version: null, // null 取最新发布版本
-        //    input: new { OrderId = 123, CustomerName = "Test" }
-        //);
+        //var definitionId = "3a25bcbb58e30339a5f8f66edd47a196";
+        //var _workflowDefinitionService = LazyServiceProvider.GetRequiredService<IWorkflowDefinitionService>();
+        //var workflowGraph = await _workflowDefinitionService.FindWorkflowGraphAsync(definitionId, VersionOptions.Published);
 
-        //if (startResult.WorkflowInstance != null)
+        //if (workflowGraph == null)
+        //    throw new($"Workflow definition with ID '{definitionId}' not found");
+
+        //var input1 = new Dictionary<string, object?>
         //{
-        //    // 实例 ID，后续恢复、查询状态用
-        //    var instanceId = startResult.WorkflowInstance.Id;
-        //}
+        //    ["AgvTaskId"] = "agvTaskId",
+        //    ["StartPoint"] = "P001",
+        //    ["ActionType"] = "Dock"
+        //};
+        //var _workflowDispatcher = LazyServiceProvider.GetRequiredService<IWorkflowDispatcher>();
 
-        var definitionId = "3a25bcbb58e30339a5f8f66edd47a196";
-        var _workflowDefinitionService = LazyServiceProvider.GetRequiredService<IWorkflowDefinitionService>();
-        var workflowGraph = await _workflowDefinitionService.FindWorkflowGraphAsync(definitionId, VersionOptions.Published);
-
-        if (workflowGraph == null)
-            throw new($"Workflow definition with ID '{definitionId}' not found");
-
-        var input1 = new Dictionary<string, object?>
-        {
-            ["AgvTaskId"] = "agvTaskId",
-            ["StartPoint"] = "P001",
-            ["ActionType"] = "Dock"
-        };
-        var _workflowDispatcher = LazyServiceProvider.GetRequiredService<IWorkflowDispatcher>();
-
-        var dispatchResult = await _workflowDispatcher.DispatchAsync(new DispatchWorkflowDefinitionRequest(workflowGraph.Workflow.Identity.Id)
-        {
+        //var dispatchResult = await _workflowDispatcher.DispatchAsync(new DispatchWorkflowDefinitionRequest(workflowGraph.Workflow.Identity.Id)
+        //{
             
-            Input = input1,
-            CorrelationId = "agvTaskId.ToString()", // 业务主键关联
-            InstanceId = null,
-        },new DispatchWorkflowOptions());
+        //    Input = input1,
+        //    CorrelationId = "agvTaskId.ToString()", // 业务主键关联
+        //    InstanceId = null,
+        //},new DispatchWorkflowOptions());
 
-        if (!dispatchResult.Succeeded)
-        {
-            throw new UserFriendlyException("工作流调度失败：" );
-        }
-
-        //return dispatchResult.WorkflowInstanceId;
-
-        //var instanceStore = serviceProvider.GetRequiredService<IWorkflowInstanceStore>();
-        //var instance = await instanceStore.FindByIdAsync(workflowInstanceId);
-
-        //if (instance != null)
+        //if (!dispatchResult.Succeeded)
         //{
-        //    // instance.Status: Running / Completed / Suspended / Failed
+        //    throw new UserFriendlyException("工作流调度失败：" );
         //}
+
+      
 
 
         Expression<Func<Book, bool>> expression = _ => true;
