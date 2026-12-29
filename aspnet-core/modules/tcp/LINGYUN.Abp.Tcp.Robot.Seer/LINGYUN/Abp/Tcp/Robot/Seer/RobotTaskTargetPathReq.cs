@@ -2,4 +2,5 @@
 
 public class RobotTaskTargetPathReq
 {
+    public string id { get; set; }
 }

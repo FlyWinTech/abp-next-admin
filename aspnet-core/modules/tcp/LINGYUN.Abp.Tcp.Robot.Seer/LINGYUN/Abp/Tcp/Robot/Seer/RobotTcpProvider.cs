@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json;
 using TouchSocket.Core;
 using TouchSocket.Sockets;
 using Volo.Abp.Json;
@@ -39,6 +40,15 @@ public class RobotTcpProvider : IRobotTcpProvider
         if (n >= data.Length) return Array.Empty<byte>();
         return data.AsSpan(n).ToArray();
     }
+    public async Task<T> SendThenResponseAsync<T>(IPHost iPHost, byte[] requestData)
+    {
+        var client = await this.GetWaitingTcpClient(iPHost);
+        var waitingOptions = await this.GetWaitingOptions();
+        CancellationTokenSource cts = new CancellationTokenSource(5000);
+        using var response = await client.SendThenResponseAsync(requestData, waitingOptions, cancellationToken: cts.Token);
+        var result = JsonSerializer.Deserialize<T>(this.RemoveHeadSpan(response.Memory.ToArray(), 16).ToString(Encoding.UTF8));
+        return result;
+    }
     public async Task<WaitingOptions> GetWaitingOptions()
     {
         var waitingOptions = new WaitingOptions()
@@ -68,16 +78,21 @@ public class RobotTcpProvider : IRobotTcpProvider
         };
         return waitingOptions;
     }
-    public async Task<WaitingTcpClient> GetWaitingTcpClient()
+    public async Task<WaitingTcpClient> GetWaitingTcpClient(IPHost iPHost)
     {
         try
         {
-            if (this.m_tcpClient?.Online == true)
+            if (this.m_tcpClient is not null)
             {
-                return this.m_tcpClient;
-            }
-            else if (this.m_tcpClient != null)
-            {
+                if (this.m_tcpClient.RemoteIPHost == iPHost)
+                {
+                    if (this.m_tcpClient?.Online == true)
+                    {
+                        await this.m_tcpClient.CloseAsync();
+                        var connectResult = await this.m_tcpClient.TryConnectAsync();
+                        return this.m_tcpClient;
+                    }
+                }
                 await this.m_tcpClient.CloseAsync();
             }
             this.m_tcpClient = new WaitingTcpClient();
@@ -102,7 +117,7 @@ public class RobotTcpProvider : IRobotTcpProvider
                         Console.WriteLine($"PluginReceivedData:{e.Memory.Span.ToString(Encoding.UTF8)}");
                     });
                 })
-                 .SetRemoteIPHost($"192.168.1.69:19204"));
+                 .SetRemoteIPHost(iPHost));
 
             await this.m_tcpClient.ConnectAsync();
             return this.m_tcpClient;

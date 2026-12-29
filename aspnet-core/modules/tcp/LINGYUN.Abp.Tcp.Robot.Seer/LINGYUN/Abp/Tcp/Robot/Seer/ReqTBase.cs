@@ -7,12 +7,14 @@ namespace LINGYUN.Abp.Tcp.Robot.Seer;
 
 public class ReqTBase<T> : ReqBase
 {
-    public T Data { get; set; }
+    public T? Data { get; set; }
     public byte[] GetRequestData()
     {
         var newmsg = new SeerMessage();
         newmsg.head = SeerMessageHelper.bytesToStructure<SeerMessageHead>(SeerMessageHelper.hexStrTobyte(this.Head));
-        newmsg.data = SeerMessageHelper.normalStrToHexByte(JsonSerializer.Serialize(this.Data));
+        newmsg.data = [];
+        if (this.Data is not null)
+            newmsg.data = SeerMessageHelper.normalStrToHexByte(JsonSerializer.Serialize(this.Data));
         var heads = SeerMessageHelper.seerMessageHeadToBytes(newmsg.head);
         byte[] request = new byte[heads.Length + newmsg.data.Length];
         Array.Copy(heads, request, heads.Length);

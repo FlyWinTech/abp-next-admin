@@ -2,4 +2,5 @@
 
 public class RobotConfigLockReq
 {
+    public string nick_name { get; set; }
 }

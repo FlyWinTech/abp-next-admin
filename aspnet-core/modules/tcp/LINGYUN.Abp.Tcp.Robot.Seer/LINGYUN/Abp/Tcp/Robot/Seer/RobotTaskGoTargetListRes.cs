@@ -1,5 +1,5 @@
 ﻿namespace LINGYUN.Abp.Tcp.Robot.Seer;
 
-public class RobotTaskGoTargetListRes
+public class RobotTaskGoTargetListRes:ResBase
 {
 }

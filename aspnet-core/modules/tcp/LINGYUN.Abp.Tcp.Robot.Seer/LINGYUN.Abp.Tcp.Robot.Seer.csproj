@@ -21,6 +21,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\..\rcs\LINGYUN.Abp.Rcs.Abstractions\LINGYUN.Abp.Rcs.Abstractions.csproj" />
 	  <ProjectReference Include="..\LINGYUN.Abp.Tcp.Domain\LINGYUN.Abp.Tcp.Domain.csproj" />
 	</ItemGroup>
 

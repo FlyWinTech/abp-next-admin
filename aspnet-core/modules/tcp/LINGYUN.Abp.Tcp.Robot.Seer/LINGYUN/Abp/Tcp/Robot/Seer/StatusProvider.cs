@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using TouchSocket.Core;
 using TouchSocket.Sockets;
+using Volo.Abp;
 using Volo.Abp.Domain.Services;
 
 namespace LINGYUN.Abp.Tcp.Robot.Seer;
@@ -13,57 +14,26 @@ namespace LINGYUN.Abp.Tcp.Robot.Seer;
 public class StatusProvider : IStatusProvider
 {
     private readonly IRobotTcpProvider _robotTcpProvider;
+    private const int port = 19204;
     public StatusProvider(IRobotTcpProvider robotTcpProvider)
     {
         _robotTcpProvider = robotTcpProvider;
     }
-   
-
     public async Task<RobotStatusCurrentLockRes> CurrentLock(ReqTBase<RobotStatusCurrentLockReq> input)
     {
         input.Head = "5A 01 00 01 00 00 00 00 04 24 00 00 00 00 00 00";
-        //var _tcpClient = await _robotTcpProvider.Setup();
-        //var _client = _tcpClient.CreateWaitingClient();
-
-        //_tcpClient.Logger.Log(LogLevel.Info, null, "客户端成功连接", null);
-
-        //var _client = new WaitingTcpClient();
-        //await _client.ConnectAsync("tcp://192.168.1.69:19204");
-        //#region WaitingClient筛选函数重新触发插件
-        //var waitingOptions = new WaitingOptions()
-        //{
-        //    FilterFuncAsync = async (response) =>
-        //    {
-        //        var byteBlock = response.Memory;
-        //        var requestInfo = response.RequestInfo;
-
-        //        if (true)//如果满足某个条件，则响应WaitingClient
-        //        {
-        //            return true;
-        //        }
-        //        else
-        //        {
-        //            //否则
-        //            //数据不符合要求，waitingClient继续等待
-        //            //如果需要在插件中继续处理，在此处触发插件
-        //            //await _client.PluginManager.RaiseAsync(typeof(ITcpReceivedPlugin), _client, new ReceivedDataEventArgs(byteBlock, requestInfo));
-
-        //            return false;
-        //        }
-        //    }
-        //};
-        //#endregion
-        var _client = await _robotTcpProvider.GetWaitingTcpClient();
-        var waitingOptions = await _robotTcpProvider.GetWaitingOptions();
-        CancellationTokenSource cts = new CancellationTokenSource(5000);
-        using var response = await _client.SendThenResponseAsync(input.GetRequestData(), waitingOptions, cancellationToken: cts.Token);
-        var a = _robotTcpProvider.RemoveHeadSpan(response.Memory.ToArray(), 16).ToString(Encoding.UTF8);
-        //_tcpClient.Logger.Log(LogLevel.Info, null, $"客户端接收到信息：{response.Memory.Span.ToString(Encoding.UTF8)}", null);
-        throw new NotImplementedException();
+        var result = await _robotTcpProvider.SendThenResponseAsync<RobotStatusCurrentLockRes>($"{input.RobotIp}:{port}", input.GetRequestData());
+        return result;
     }
-
-    public Task<RobotStatusTaskRes> StatusTask(ReqTBase<RobotStatusTaskReq> input)
+    public async Task<RobotStatusTaskRes> StatusTask(ReqTBase<RobotStatusTaskReq> input)
     {
-        throw new NotImplementedException();
+        input.Head = "5A 01 00 01 00 00 00 00 03 FC 00 00 00 00 00 00";
+        var result = await _robotTcpProvider.SendThenResponseAsync<RobotStatusTaskRes>($"{input.RobotIp}:{port}", input.GetRequestData());
+        if (result == null || result.ret_code != 0)
+        {
+            throw new BusinessException(
+                code: result.ret_code.ToString(), message: result.err_msg);
+        }
+        return result;
     }
 }

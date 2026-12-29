@@ -26,10 +26,8 @@ public class Navigation : CodeActivity
     public Input<RobotType?> RobotType { get; set; } = default!;
     protected async override ValueTask ExecuteAsync(ActivityExecutionContext context)
     {
-        var a = context.GetRequiredService<IStatusProvider>();
         var ServiceScopeFactory = context.GetRequiredService<IServiceScopeFactory>();
         using var scope = ServiceScopeFactory.CreateScope();
-
         var _statusProvider = scope.ServiceProvider.GetRequiredService<IStatusProvider>();
         var _navigationProvider = scope.ServiceProvider.GetRequiredService<INavigationProvider>();
 
@@ -37,26 +35,28 @@ public class Navigation : CodeActivity
         var startPoint = StartPoint is null ? null : StartPoint.Get(context);
         var endPoint = EndPoint is null ? null : EndPoint.Get(context);
         var path = Path is null ? null : Path.Get(context);
-        List<string> routes = new();
+        string[] routes = [];
         if (path.IsNullOrEmpty())
         {
-            await _navigationProvider.GetTargetPath(new ReqTBase<RobotTaskTargetPathReq> { });
+            routes = (await _navigationProvider.GetTargetPath(new ReqTBase<RobotTaskTargetPathReq> { RobotIp = "192.168.1.69" })).path;
         }
         else
         {
-            routes = path.Split(",").ToList();
+            routes = path.Split(",").ToArray();
         }
         await _navigationProvider.GoTargetList(new ReqTBase<RobotTaskGoTargetListReq>
         {
-
+            RobotIp = "192.168.1.69",
+            Data = new RobotTaskGoTargetListReq(routes, new Guid().ToString())
         });
         await this.NavigatingMonitor(_statusProvider);
     }
     private async Task NavigatingMonitor(IStatusProvider _statusProvider)
     {
-        var taskInfo = await _statusProvider.StatusTask(new ReqTBase<RobotStatusTaskReq> { });
         while (true)
         {
+            var taskInfo = await _statusProvider.StatusTask(new ReqTBase<RobotStatusTaskReq> { RobotIp = "192.168.1.69", Data = new RobotStatusTaskReq { simple = true } });
+
             await Task.Delay(500);
         }
     }
